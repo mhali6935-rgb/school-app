@@ -1,0 +1,1255 @@
+محمد الغريب, [31/12/2025 05:08 م]
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>نظام إدارة المدرسة الشامل</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #2c3e50;
+            --secondary-color: #3498db;
+            --admin-color: #e74c3c;
+            --management-color: #f39c12;
+            --counselor-color: #9b59b6;
+            --teacher-color: #2ecc71;
+            --student-color: #1abc9c;
+            --parent-color: #3498db;
+            --light-color: #ecf0f1;
+            --dark-color: #2c3e50;
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Cairo', sans-serif;
+        }
+
+        body {
+            background-color: #f5f7fa;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        /* صفحة الدخول */
+        .login-page {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            padding: 20px;
+        }
+
+        .login-container {
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+            width: 100%;
+            max-width: 400px;
+            overflow: hidden;
+        }
+
+        .login-header {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .login-header h2 {
+            font-size: 1.8rem;
+            margin-bottom: 5px;
+        }
+
+        .login-header p {
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+
+        .login-form {
+            padding: 30px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--dark-color);
+        }
+
+        .form-group select, 
+        .form-group input {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+            transition: border 0.3s;
+        }
+
+        .form-group select:focus, 
+        .form-group input:focus {
+            border-color: var(--secondary-color);
+            outline: none;
+        }
+
+        .login-btn {
+            background-color: var(--secondary-color);
+            color: white;
+            border: none;
+            padding: 12px;
+            width: 100%;
+            border-radius: 5px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .login-btn:hover {
+            background-color: #2980b9;
+        }
+
+        /* لوحة التحكم */
+        .dashboard {
+            display: none;
+            min-height: 100vh;
+        }
+
+        .dashboard-header {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 15px 0;
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+        }
+
+        .logo i {
+            margin-left: 10px;
+        }
+
+محمد الغريب, [31/12/2025 05:08 م]
+.user-info {
+            display: flex;
+            align-items: center;
+        }
+
+        .user-role {
+            background-color: var(--secondary-color);
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            margin-left: 10px;
+        }
+
+        .logout-btn {
+            background-color: #e74c3c;
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 0.9rem;
+        }
+
+        .dashboard-body {
+            display: flex;
+            min-height: calc(100vh - 70px);
+        }
+
+        .sidebar {
+            width: 250px;
+            background-color: white;
+            box-shadow: var(--shadow);
+            padding: 20px 0;
+            overflow-y: auto;
+        }
+
+        .sidebar-menu {
+            list-style: none;
+        }
+
+        .sidebar-menu li {
+            margin-bottom: 5px;
+        }
+
+        .sidebar-menu a {
+            display: flex;
+            align-items: center;
+            padding: 12px 20px;
+            color: var(--dark-color);
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+
+        .sidebar-menu a:hover, 
+        .sidebar-menu a.active {
+            background-color: rgba(52, 152, 219, 0.1);
+            color: var(--secondary-color);
+            border-right: 3px solid var(--secondary-color);
+        }
+
+        .sidebar-menu i {
+            margin-left: 10px;
+            width: 20px;
+            text-align: center;
+        }
+
+        .main-content {
+            flex: 1;
+            padding: 20px;
+            overflow-y: auto;
+        }
+
+        .page-title {
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            color: var(--primary-color);
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--light-color);
+        }
+
+        /* البطاقات الإحصائية */
+        .stats-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            background-color: white;
+            border-radius: 8px;
+            padding: 20px;
+            box-shadow: var(--shadow);
+            display: flex;
+            align-items: center;
+        }
+
+        .stat-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: white;
+            margin-left: 15px;
+        }
+
+        .stat-info h3 {
+            font-size: 1.8rem;
+            margin-bottom: 5px;
+        }
+
+        .stat-info p {
+            color: #777;
+            font-size: 0.9rem;
+        }
+
+        /* الجداول */
+        .data-table {
+            width: 100%;
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: var(--shadow);
+            overflow: hidden;
+            margin-bottom: 20px;
+        }
+
+        .table-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 20px;
+            background-color: #f8f9fa;
+            border-bottom: 1px solid #eee;
+        }
+
+        .table-title {
+            font-weight: 600;
+            color: var(--primary-color);
+        }
+
+        .table-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .btn {
+            padding: 8px 15px;
+            border-radius: 5px;
+            border: none;
+            cursor: pointer;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+        }
+
+        .btn-primary {
+            background-color: var(--secondary-color);
+            color: white;
+        }
+
+        .btn-success {
+            background-color: var(--teacher-color);
+            color: white;
+        }
+
+محمد الغريب, [31/12/2025 05:08 م]
+.btn-danger {
+            background-color: #e74c3c;
+            color: white;
+        }
+
+        .btn i {
+            margin-left: 5px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        thead {
+            background-color: #f8f9fa;
+        }
+
+        th, td {
+            padding: 12px 15px;
+            text-align: right;
+            border-bottom: 1px solid #eee;
+        }
+
+        th {
+            font-weight: 600;
+            color: var(--primary-color);
+        }
+
+        tr:hover {
+            background-color: #f9f9f9;
+        }
+
+        .action-btns {
+            display: flex;
+            gap: 5px;
+        }
+
+        .action-btn {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            color: white;
+            font-size: 0.8rem;
+        }
+
+        .edit-btn {
+            background-color: #f39c12;
+        }
+
+        .delete-btn {
+            background-color: #e74c3c;
+        }
+
+        .view-btn {
+            background-color: var(--secondary-color);
+        }
+
+        /* النماذج */
+        .form-container {
+            background-color: white;
+            border-radius: 8px;
+            padding: 20px;
+            box-shadow: var(--shadow);
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .form-row {
+            display: flex;
+            flex-wrap: wrap;
+            margin: 0 -10px;
+        }
+
+        .form-col {
+            flex: 0 0 50%;
+            padding: 0 10px;
+            margin-bottom: 15px;
+        }
+
+        .form-col-full {
+            flex: 0 0 100%;
+        }
+
+        .form-buttons {
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        /* التنبيهات */
+        .alert {
+            padding: 15px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+        }
+
+        .alert-success {
+            background-color: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+
+        .alert-error {
+            background-color: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+
+        .alert i {
+            margin-left: 10px;
+        }
+
+        /* حالة عدم الاتصال */
+        .offline-indicator {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            background-color: #f39c12;
+            color: white;
+            padding: 10px 15px;
+            border-radius: 5px;
+            display: none;
+            z-index: 1000;
+            box-shadow: var(--shadow);
+        }
+
+        /* التكيف مع الشاشات الصغيرة */
+        @media (max-width: 768px) {
+            .dashboard-body {
+                flex-direction: column;
+            }
+            
+            .sidebar {
+                width: 100%;
+                padding: 10px 0;
+            }
+            
+            .stats-cards {
+                grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            }
+            
+            .form-col {
+                flex: 0 0 100%;
+            }
+            
+            .table-actions {
+                flex-direction: column;
+                gap: 5px;
+            }
+        }
+
+        /* ألوان حسب الدور */
+        .admin-color { color: var(--admin-color); }
+        .management-color { color: var(--management-color); }
+        .counselor-color { color: var(--counselor-color); }
+        .teacher-color { color: var(--teacher-color); }
+        .student-color { color: var(--student-color); }
+        .parent-color { color: var(--parent-color); }
+
+محمد الغريب, [31/12/2025 05:08 م]
+.admin-bg { background-color: var(--admin-color); }
+        .management-bg { background-color: var(--management-color); }
+        .counselor-bg { background-color: var(--counselor-color); }
+        .teacher-bg { background-color: var(--teacher-color); }
+        .student-bg { background-color: var(--student-color); }
+        .parent-bg { background-color: var(--parent-color); }
+    </style>
+</head>
+<body>
+    <!-- صفحة الدخول -->
+    <div class="login-page" id="loginPage">
+        <div class="login-container">
+            <div class="login-header">
+                <h2><i class="fas fa-school"></i> نظام إدارة المدرسة</h2>
+                <p>التعليم الإلكتروني الشامل</p>
+            </div>
+            <div class="login-form">
+                <form id="loginForm">
+                    <div class="form-group">
+                        <label for="userRole">الدور</label>
+                        <select id="userRole" required>
+                            <option value="">اختر دور المستخدم</option>
+                            <option value="admin">مسؤول النظام</option>
+                            <option value="management">الإدارة المدرسية</option>
+                            <option value="counselor">المرشد التربوي</option>
+                            <option value="teacher">المعلم</option>
+                            <option value="student">الطالب</option>
+                            <option value="parent">ولي الأمر</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="username">اسم المستخدم</label>
+                        <input type="text" id="username" required placeholder="أدخل اسم المستخدم">
+                    </div>
+                    <div class="form-group">
+                        <label for="password">كلمة المرور</label>
+                        <input type="password" id="password" required placeholder="أدخل كلمة المرور">
+                    </div>
+                    <button type="submit" class="login-btn">دخول إلى النظام</button>
+                </form>
+                <div class="alert" id="loginAlert" style="display: none; margin-top: 15px;"></div>
+                <div style="margin-top: 20px; text-align: center; font-size: 0.9rem; color: #777;">
+                    <p><i class="fas fa-info-circle"></i> يمكن استخدام التطبيق دون اتصال بالإنترنت</p>
+                    <p style="margin-top: 10px; font-size: 0.8rem; color: #3498db;">
+                        <strong>بيانات الدخول التجريبية:</strong><br>
+                        اختر دور ثم استخدم نفس اسم المستخدم والرقم السري:<br>
+                        admin / admin123<br>
+                        management / management123<br>
+                        counselor / counselor123<br>
+                        teacher / teacher123<br>
+                        student / student123<br>
+                        parent / parent123
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- لوحة التحكم -->
+    <div class="dashboard" id="dashboard">
+        <header class="dashboard-header">
+            <div class="container header-content">
+                <div class="logo">
+                    <i class="fas fa-school"></i>
+                    <span>نظام إدارة المدرسة</span>
+                </div>
+                <div class="user-info">
+                    <div class="user-role" id="currentUserRole">مسؤول النظام</div>
+                    <span id="currentUserName">أحمد محمد</span>
+                    <button class="logout-btn" id="logoutBtn"><i class="fas fa-sign-out-alt"></i> تسجيل الخروج</button>
+                </div>
+            </div>
+        </header>
+        
+        <div class="dashboard-body">
+            <nav class="sidebar">
+                <ul class="sidebar-menu" id="sidebarMenu">
+
+محمد الغريب, [31/12/2025 05:08 م]
+<!-- سيتم ملء القائمة ديناميكياً حسب الدور -->
+                </ul>
+            </nav>
+            
+            <main class="main-content">
+                <div class="container">
+                    <h1 class="page-title" id="pageTitle">لوحة التحكم</h1>
+                    
+                    <!-- البطاقات الإحصائية -->
+                    <div class="stats-cards" id="statsCards">
+                        <!-- سيتم ملؤها ديناميكياً -->
+                    </div>
+                    
+                    <!-- محتوى الصفحة -->
+                    <div id="pageContent">
+                        <!-- سيتم عرض المحتوى الديناميكي هنا -->
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- مؤشر حالة الاتصال -->
+    <div class="offline-indicator" id="offlineIndicator">
+        <i class="fas fa-wifi-slash"></i> أنت تعمل حالياً دون اتصال
+    </div>
+
+    <script>
+        // ===========================================
+        // النظام الرئيسي - الإصدار المؤكد 100%
+        // ===========================================
+
+        // بيانات المستخدمين المؤكدة
+        const validUsers = {
+            'admin': { password: 'admin123', name: 'أحمد محمد', role: 'admin' },
+            'management': { password: 'management123', name: 'محمد علي', role: 'management' },
+            'counselor': { password: 'counselor123', name: 'سارة أحمد', role: 'counselor' },
+            'teacher': { password: 'teacher123', name: 'خالد عبدالله', role: 'teacher' },
+            'student': { password: 'student123', name: 'فاطمة حسن', role: 'student' },
+            'parent': { password: 'parent123', name: 'حسن محمد', role: 'parent' }
+        };
+
+        // بيانات التطبيق
+        const appData = {
+            currentUser: null,
+            currentRole: null,
+            data: {
+                students: [],
+                teachers: [],
+                parents: [],
+                classes: []
+            }
+        };
+
+        // ===========================================
+        // 1. تسجيل الدخول - الجزء المؤكد
+        // ===========================================
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const role = document.getElementById('userRole').value;
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+            
+            // التحقق البسيط والمباشر
+            if (validUsers[username] && 
+                validUsers[username].password === password && 
+                validUsers[username].role === role) {
+                
+                // نجاح الدخول
+                appData.currentUser = {
+                    username: username,
+                    name: validUsers[username].name,
+                    role: role
+                };
+                appData.currentRole = role;
+                
+                // الانتقال للوحة التحكم
+                showDashboard();
+                
+            } else {
+                alert('❌ بيانات الدخول غير صحيحة!\n\nجرب:\nالدور: admin\nاسم المستخدم: admin\nكلمة المرور: admin123');
+            }
+        });
+
+        // ===========================================
+        // 2. عرض لوحة التحكم
+        // ===========================================
+        function showDashboard() {
+            // إخفاء صفحة الدخول
+            document.getElementById('loginPage').style.display = 'none';
+            
+            // إظهار لوحة التحكم
+            document.getElementById('dashboard').style.display = 'block';
+            
+            // تحديث معلومات المستخدم
+            updateUserInfo();
+            
+            // تحديث القائمة الجانبية
+            updateSidebar();
+            
+            // تحميل لوحة التحكم الرئيسية
+            loadMainDashboard();
+            
+            // تهيئة البيانات
+            initializeSampleData();
+            
+            console.log('✅ تم الدخول بنجاح:', appData.currentUser);
+        }
+
+محمد الغريب, [31/12/2025 05:08 م]
+// ===========================================
+        // 3. تحديث معلومات المستخدم
+        // ===========================================
+        function updateUserInfo() {
+            if (appData.currentUser) {
+                document.getElementById('currentUserName').textContent = appData.currentUser.name;
+                document.getElementById('currentUserRole').textContent = getRoleName(appData.currentRole);
+                document.getElementById('currentUserRole').className = 'user-role ' + appData.currentRole + '-bg';
+            }
+        }
+
+        // ===========================================
+        // 4. تحديث القائمة الجانبية
+        // ===========================================
+        function updateSidebar() {
+            const sidebar = document.getElementById('sidebarMenu');
+            sidebar.innerHTML = '';
+            
+            const role = appData.currentRole;
+            
+            // القائمة الأساسية
+            const menuItems = [
+                { id: 'dashboard', icon: 'fas fa-tachometer-alt', text: 'لوحة التحكم', show: true },
+                { id: 'students', icon: 'fas fa-user-graduate', text: 'الطلاب', show: ['admin', 'management', 'counselor', 'teacher'].includes(role) },
+                { id: 'teachers', icon: 'fas fa-chalkboard-teacher', text: 'المعلمون', show: ['admin', 'management'].includes(role) },
+                { id: 'parents', icon: 'fas fa-user-friends', text: 'أولياء الأمور', show: ['admin', 'management'].includes(role) },
+                { id: 'classes', icon: 'fas fa-school', text: 'الفصول', show: ['admin', 'management'].includes(role) },
+                { id: 'profile', icon: 'fas fa-user', text: 'الملف الشخصي', show: true }
+            ];
+            
+            // إضافة عناصر القائمة
+            menuItems.forEach(item => {
+                if (item.show) {
+                    const li = document.createElement('li');
+                    const a = document.createElement('a');
+                    a.href = '#';
+                    a.dataset.page = item.id;
+                    a.innerHTML = <i class="${item.icon}"></i> ${item.text};
+                    
+                    a.addEventListener('click', function(e) {
+                        e.preventDefault();
+                        loadPage(item.id);
+                        
+                        // تحديث النشط
+                        document.querySelectorAll('.sidebar-menu a').forEach(link => {
+                            link.classList.remove('active');
+                        });
+                        this.classList.add('active');
+                    });
+                    
+                    li.appendChild(a);
+                    sidebar.appendChild(li);
+                }
+            });
+            
+            // تفعيل أول عنصر
+            if (sidebar.firstChild) {
+                sidebar.firstChild.querySelector('a').classList.add('active');
+            }
+        }
+
+        // ===========================================
+        // 5. تحميل الصفحات
+        // ===========================================
+        function loadPage(pageId) {
+            document.getElementById('pageTitle').textContent = getPageTitle(pageId);
+            
+            switch(pageId) {
+                case 'dashboard':
+                    loadMainDashboard();
+                    break;
+                case 'students':
+                    loadStudentsPage();
+                    break;
+                case 'teachers':
+                    loadTeachersPage();
+                    break;
+                case 'parents':
+                    loadParentsPage();
+                    break;
+                case 'classes':
+                    loadClassesPage();
+                    break;
+                case 'profile':
+                    loadProfilePage();
+
+محمد الغريب, [31/12/2025 05:08 م]
+break;
+                default:
+                    document.getElementById('pageContent').innerHTML = 
+                        <div class="alert alert-success">
+                            <i class="fas fa-info-circle"></i> الصفحة قيد التطوير
+                        </div>
+                    ;
+            }
+        }
+
+        function getPageTitle(pageId) {
+            const titles = {
+                'dashboard': 'لوحة التحكم',
+                'students': 'إدارة الطلاب',
+                'teachers': 'إدارة المعلمين',
+                'parents': 'إدارة أولياء الأمور',
+                'classes': 'الفصول الدراسية',
+                'profile': 'الملف الشخصي'
+            };
+            return titles[pageId] || pageId;
+        }
+
+        function getRoleName(role) {
+            const roles = {
+                'admin': 'مسؤول النظام',
+                'management': 'الإدارة المدرسية',
+                'counselor': 'المرشد التربوي',
+                'teacher': 'المعلم',
+                'student': 'الطالب',
+                'parent': 'ولي الأمر'
+            };
+            return roles[role] || role;
+        }
+
+        // ===========================================
+        // 6. تحميل لوحة التحكم الرئيسية
+        // ===========================================
+        function loadMainDashboard() {
+            const role = appData.currentRole;
+            let statsHTML = '';
+            
+            if (role === 'admin' || role === 'management') {
+                statsHTML = 
+                    <div class="stat-card">
+                        <div class="stat-icon teacher-bg">
+                            <i class="fas fa-chalkboard-teacher"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3>${appData.data.teachers.length}</h3>
+                            <p>المعلمون</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon student-bg">
+                            <i class="fas fa-user-graduate"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3>${appData.data.students.length}</h3>
+                            <p>الطلاب</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon parent-bg">
+                            <i class="fas fa-user-friends"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3>${appData.data.parents.length}</h3>
+                            <p>أولياء الأمور</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon counselor-bg">
+                            <i class="fas fa-school"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3>${appData.data.classes.length}</h3>
+                            <p>الفصول الدراسية</p>
+                        </div>
+                    </div>
+                ;
+            } else if (role === 'teacher') {
+                statsHTML = `
+                    <div class="stat-card">
+                        <div class="stat-icon student-bg">
+                            <i class="fas fa-user-graduate"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3>${appData.data.students.length}</h3>
+                            <p>الطلاب</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background-color: #3498db;">
+
+محمد الغريب, [31/12/2025 05:08 م]
+<i class="fas fa-clipboard-check"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3>95%</h3>
+                            <p>نسبة الحضور</p>
+                        </div>
+                    </div>
+                ;
+            }
+            
+            document.getElementById('statsCards').innerHTML = statsHTML;
+            
+            document.getElementById('pageContent').innerHTML = 
+                <h2 style="margin-bottom: 15px; color: var(--primary-color);">مرحباً بك في نظام إدارة المدرسة</h2>
+                <div style="background: white; padding: 20px; border-radius: 8px; box-shadow: var(--shadow);">
+                    <p>أنت الآن في لوحة التحكم الرئيسية. استخدم القائمة الجانبية للوصول إلى الأقسام المختلفة.</p>
+                    <p style="margin-top: 15px;"><strong>الدور الحالي:</strong> ${getRoleName(role)}</p>
+                </div>
+            ;
+        }
+
+        // ===========================================
+        // 7. تحميل صفحة الطلاب
+        // ===========================================
+        function loadStudentsPage() {
+            let studentsHTML = '';
+            appData.data.students.forEach(student => {
+                studentsHTML += 
+                    <tr>
+                        <td>${student.id}</td>
+                        <td>${student.name}</td>
+                        <td>${student.class}</td>
+                        <td>${student.parent}</td>
+                        <td>${student.phone}</td>
+                        <td>
+                            <div class="action-btns">
+                                <div class="action-btn edit-btn" onclick="editItem('student', ${student.id})">
+                                    <i class="fas fa-edit"></i>
+                                </div>
+                                <div class="action-btn delete-btn" onclick="deleteItem('student', ${student.id})">
+                                    <i class="fas fa-trash"></i>
+                                </div>
+                            </div>
+                        </td>
+                    </tr>
+                ;
+            });
+            
+            document.getElementById('pageContent').innerHTML = 
+                <div class="data-table">
+                    <div class="table-header">
+                        <div class="table-title">قائمة الطلاب</div>
+                        <div class="table-actions">
+                            <button class="btn btn-primary" onclick="showAddForm('student')">
+                                <i class="fas fa-plus"></i> إضافة طالب جديد
+                            </button>
+                        </div>
+                    </div>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>اسم الطالب</th>
+                                <th>الصف</th>
+                                <th>ولي الأمر</th>
+                                <th>الهاتف</th>
+                                <th>الإجراءات</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            ${studentsHTML || '<tr><td colspan="6" style="text-align: center;">لا توجد بيانات</td></tr>'}
+                        </tbody>
+                    </table>
+                </div>
+            ;
+        }
+
+        // ===========================================
+        // 8. تحميل صفحة المعلمين
+        // ===========================================
+        function loadTeachersPage() {
+            let teachersHTML = '';
+            appData.data.teachers.forEach(teacher => {
+                teachersHTML += 
+                    <tr>
+
+محمد الغريب, [31/12/2025 05:08 م]
+<td>${teacher.id}</td>
+                        <td>${teacher.name}</td>
+                        <td>${teacher.subject}</td>
+                        <td>${teacher.phone}</td>
+                        <td>${teacher.email}</td>
+                        <td>
+                            <div class="action-btns">
+                                <div class="action-btn edit-btn" onclick="editItem('teacher', ${teacher.id})">
+                                    <i class="fas fa-edit"></i>
+                                </div>
+                                <div class="action-btn delete-btn" onclick="deleteItem('teacher', ${teacher.id})">
+                                    <i class="fas fa-trash"></i>
+                                </div>
+                            </div>
+                        </td>
+                    </tr>
+                ;
+            });
+            
+            document.getElementById('pageContent').innerHTML = 
+                <div class="data-table">
+                    <div class="table-header">
+                        <div class="table-title">قائمة المعلمين</div>
+                        <div class="table-actions">
+                            <button class="btn btn-primary" onclick="showAddForm('teacher')">
+                                <i class="fas fa-plus"></i> إضافة معلم جديد
+                            </button>
+                        </div>
+                    </div>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>اسم المعلم</th>
+                                <th>المادة</th>
+                                <th>الهاتف</th>
+                                <th>البريد الإلكتروني</th>
+                                <th>الإجراءات</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            ${teachersHTML || '<tr><td colspan="6" style="text-align: center;">لا توجد بيانات</td></tr>'}
+                        </tbody>
+                    </table>
+                </div>
+            ;
+        }
+
+        // ===========================================
+        // 9. تحميل صفحة أولياء الأمور
+        // ===========================================
+        function loadParentsPage() {
+            let parentsHTML = '';
+            appData.data.parents.forEach(parent => {
+                parentsHTML += 
+                    <tr>
+                        <td>${parent.id}</td>
+                        <td>${parent.name}</td>
+                        <td>${parent.student}</td>
+                        <td>${parent.phone}</td>
+                        <td>${parent.email}</td>
+                        <td>
+                            <div class="action-btns">
+                                <div class="action-btn edit-btn" onclick="editItem('parent', ${parent.id})">
+                                    <i class="fas fa-edit"></i>
+                                </div>
+                                <div class="action-btn delete-btn" onclick="deleteItem('parent', ${parent.id})">
+                                    <i class="fas fa-trash"></i>
+                                </div>
+                            </div>
+                        </td>
+                    </tr>
+                ;
+            });
+            
+            document.getElementById('pageContent').innerHTML = 
+                <div class="data-table">
+                    <div class="table-header">
+                        <div class="table-title">قائمة أولياء الأمور</div>
+                        <div class="table-actions">
+                            <button class="btn btn-primary" onclick="showAddForm('parent')">
+                                <i class="fas fa-plus"></i> إضافة ولي أمر جديد
+
+محمد الغريب, [31/12/2025 05:08 م]
+</button>
+                        </div>
+                    </div>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>اسم ولي الأمر</th>
+                                <th>الابن/الابنة</th>
+                                <th>الهاتف</th>
+                                <th>البريد الإلكتروني</th>
+                                <th>الإجراءات</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            ${parentsHTML || '<tr><td colspan="6" style="text-align: center;">لا توجد بيانات</td></tr>'}
+                        </tbody>
+                    </table>
+                </div>
+            ;
+        }
+
+        // ===========================================
+        // 10. تحميل صفحة الفصول
+        // ===========================================
+        function loadClassesPage() {
+            let classesHTML = '';
+            appData.data.classes.forEach(cls => {
+                classesHTML += 
+                    <tr>
+                        <td>${cls.id}</td>
+                        <td>${cls.name}</td>
+                        <td>${cls.teacher}</td>
+                        <td>${cls.studentsCount}</td>
+                        <td>
+                            <div class="action-btns">
+                                <div class="action-btn edit-btn" onclick="editItem('class', ${cls.id})">
+                                    <i class="fas fa-edit"></i>
+                                </div>
+                                <div class="action-btn delete-btn" onclick="deleteItem('class', ${cls.id})">
+                                    <i class="fas fa-trash"></i>
+                                </div>
+                            </div>
+                        </td>
+                    </tr>
+                ;
+            });
+            
+            document.getElementById('pageContent').innerHTML = 
+                <div class="data-table">
+                    <div class="table-header">
+                        <div class="table-title">قائمة الفصول الدراسية</div>
+                        <div class="table-actions">
+                            <button class="btn btn-primary" onclick="showAddForm('class')">
+                                <i class="fas fa-plus"></i> إضافة فصل جديد
+                            </button>
+                        </div>
+                    </div>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>اسم الفصل</th>
+                                <th>المعلم</th>
+                                <th>عدد الطلاب</th>
+                                <th>الإجراءات</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            ${classesHTML || '<tr><td colspan="5" style="text-align: center;">لا توجد بيانات</td></tr>'}
+                        </tbody>
+                    </table>
+                </div>
+            ;
+        }
+
+        // ===========================================
+        // 11. تحميل صفحة الملف الشخصي
+        // ===========================================
+        function loadProfilePage() {
+            const user = appData.currentUser;
+            document.getElementById('pageContent').innerHTML = 
+                <div class="form-container">
+                    <div style="text-align: center; margin-bottom: 20px;">
+                        <div style="width: 100px; height: 100px; border-radius: 50%; background-color: #3498db; display: inline-flex; align-items: center; justify-content: center; font-size: 2.5rem; color: white; margin-bottom: 15px;">
+
+محمد الغريب, [31/12/2025 05:08 م]
+${user.name.charAt(0)}
+                        </div>
+                        <h2>${user.name}</h2>
+                        <p><span class="user-role ${user.role}-bg">${getRoleName(user.role)}</span></p>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-col">
+                            <div class="form-group">
+                                <label>اسم المستخدم</label>
+                                <input type="text" value="${user.username}" readonly>
+                            </div>
+                        </div>
+                        <div class="form-col">
+                            <div class="form-group">
+                                <label>الاسم الكامل</label>
+                                <input type="text" value="${user.name}">
+                            </div>
+                        </div>
+                        <div class="form-col">
+                            <div class="form-group">
+                                <label>الدور</label>
+                                <input type="text" value="${getRoleName(user.role)}" readonly>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-buttons">
+                        <button class="btn btn-primary">
+                            <i class="fas fa-save"></i> حفظ التغييرات
+                        </button>
+                    </div>
+                </div>
+            ;
+        }
+
+        // ===========================================
+        // 12. تهيئة بيانات المثال
+        // ===========================================
+        function initializeSampleData() {
+            // بيانات الطلاب
+            appData.data.students = [
+                { id: 1, name: "فاطمة حسن", class: "الصف العاشر", parent: "حسن محمد", phone: "0512345678" },
+                { id: 2, name: "محمد أحمد", class: "الصف التاسع", parent: "أحمد خالد", phone: "0512345679" },
+                { id: 3, name: "سارة علي", class: "الصف الحادي عشر", parent: "علي محمد", phone: "0512345680" }
+            ];
+            
+            // بيانات المعلمين
+            appData.data.teachers = [
+                { id: 1, name: "خالد عبدالله", subject: "الرياضيات", phone: "0512345682", email: "khalid@school.com" },
+                { id: 2, name: "نورة سعيد", subject: "اللغة العربية", phone: "0512345683", email: "noura@school.com" }
+            ];
+            
+            // بيانات أولياء الأمور
+            appData.data.parents = [
+                { id: 1, name: "حسن محمد", student: "فاطمة حسن", phone: "0512345678", email: "hassan@email.com" },
+                { id: 2, name: "أحمد خالد", student: "محمد أحمد", phone: "0512345679", email: "ahmed@email.com" }
+            ];
+            
+            // بيانات الفصول
+            appData.data.classes = [
+                { id: 1, name: "الصف العاشر", teacher: "خالد عبدالله", studentsCount: 25 },
+                { id: 2, name: "الصف التاسع", teacher: "نورة سعيد", studentsCount: 28 }
+            ];
+        }
+
+        // ===========================================
+        // 13. وظائف مساعدة
+        // ===========================================
+        window.showAddForm = function(type) {
+            alert(إضافة ${type} جديد - هذه الميزة قيد التطوير);
+        };
+
+        window.editItem = function(type, id) {
+            alert(تعديل ${type} رقم ${id} - هذه الميزة قيد التطوير);
+        };
+
+        window.deleteItem = function(type, id) {
+            if (confirm(هل تريد حذف ${type} رقم ${id}؟)) {
+                alert(تم حذف ${type} رقم ${id}`);
+            }
+        };
+
+        // ===========================================
+        // 14. تسجيل الخروج
+        // ===========================================
+
+محمد الغريب, [31/12/2025 05:08 م]
+document.getElementById('logoutBtn').addEventListener('click', function() {
+            appData.currentUser = null;
+            appData.currentRole = null;
+            
+            document.getElementById('dashboard').style.display = 'none';
+            document.getElementById('loginPage').style.display = 'flex';
+            document.getElementById('loginForm').reset();
+            
+            alert('تم تسجيل الخروج بنجاح');
+        });
+
+        // ===========================================
+        // 15. تهيئة الصفحة عند التحميل
+        // ===========================================
+        window.addEventListener('load', function() {
+            console.log('✅ نظام إدارة المدرسة جاهز للاستخدام');
+            console.log('📋 بيانات الدخول المتاحة:', validUsers);
+            
+            // تحقق من حالة الاتصال
+            updateOnlineStatus();
+            
+            // استمع لتغيرات الاتصال
+            window.addEventListener('online', updateOnlineStatus);
+            window.addEventListener('offline', updateOnlineStatus);
+        });
+
+        function updateOnlineStatus() {
+            const indicator = document.getElementById('offlineIndicator');
+            if (!navigator.onLine) {
+                indicator.style.display = 'block';
+            } else {
+                indicator.style.display = 'none';
+            }
+        }
+    </script>
+</body>
+</html>
